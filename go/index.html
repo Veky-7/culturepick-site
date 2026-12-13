@@ -1,0 +1,61 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>컬처픽 — 같이 가볼래요?</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="친구가 컬처픽에서 찾은 강좌·축제를 보냈어요. 문화센터·도서관·구청 강좌와 전국 축제를 지도 한 장에서.">
+<meta property="og:title" content="같이 가볼래요? — 컬처픽에서 보냈어요"><meta property="og:description" content="문화센터·도서관·구청 강좌와 전국 축제를 지도 한 장에서 찾는 무료 앱">
+<meta property="og:image" content="https://storage.googleapis.com/culturepick-app-data/icon.png"><link rel="icon" href="https://storage.googleapis.com/culturepick-app-data/icon.png">
+<!-- (12/13 · 성장연구2 3번 · 대표 「스스로 진화」) 공유 받은 사람이 닿는 곳. 앱 공유 글의 링크가 여기로 온다
+     주소 = /go/?k=강좌|축제|공연&t=제목&w=언제&p=어디&f=요금&u=원래 신청 주소 · 개인 정보는 담지 않는다
+     앱 받기 단추 = 플레이 referrer utm_source=share → 플레이 콘솔 「획득」에서 공유로 온 설치를 따로 센다 -->
+<style>
+:root{--bg:#f6f4fb;--card:#fff;--ink:#1b1530;--sub:#6b6580;--line:#ece8f5;--p:#7a2cff}
+@media (prefers-color-scheme:dark){:root{--bg:#14111d;--card:#1e1a2b;--ink:#eeeaf7;--sub:#a59fb8;--line:#2a2538;--p:#b18cff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+.hero{background:linear-gradient(135deg,#7b2cff,#161b66);color:#fff;padding:28px 20px 26px;text-align:center}
+.hero p{margin:0;opacity:.9;font-size:15px}
+.hero h1{font-size:22px;line-height:1.35;margin:4px 0 0}
+main{max-width:520px;margin:-14px auto 0;padding:0 16px 56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;box-shadow:0 6px 24px rgba(40,20,90,.08)}
+.kind{display:inline-block;font-size:13px;font-weight:700;color:var(--p);border:1px solid var(--p);border-radius:999px;padding:1px 10px;margin-bottom:8px}
+.card h2{font-size:21px;line-height:1.4;margin:0 0 12px;word-break:keep-all}
+.row{display:flex;gap:10px;margin:6px 0;font-size:16px}
+.row b{flex:0 0 44px;color:var(--sub);font-weight:500}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:17px;border-radius:14px;padding:15px 16px;margin:12px 0 0}
+.go{background:var(--p);color:#fff}
+.app{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.app small{display:block;word-break:keep-all;font-weight:400;font-size:14px;color:var(--sub)}
+.note{word-break:keep-all;color:var(--sub);font-size:14px;margin:18px 4px 0}
+.empty{text-align:center;color:var(--sub)}
+.home{display:block;text-align:center;margin-top:20px;color:var(--p)}
+</style></head><body>
+<div class="hero"><p>친구가 컬처픽에서 찾아서 보냈어요</p><h1>같이 가볼래요?</h1></div>
+<main>
+<div class="card" id="c">
+<span class="kind" id="k"></span>
+<h2 id="t"></h2>
+<div class="row" id="rw"><b>언제</b><span id="w"></span></div>
+<div class="row" id="rp"><b>어디</b><span id="p"></span></div>
+<div class="row" id="rf"><b>요금</b><span id="f"></span></div>
+<a class="btn go" id="u" rel="noopener">원래 사이트에서 신청하기</a>
+</div>
+<a class="btn app" id="a" href="/app/?from=share">컬처픽 앱으로 비슷한 것 더 보기<small>무료 · 가입 없이 · 우리 동네 강좌·축제를 지도 한 장에서</small></a>
+<p class="note">컬처픽은 문화센터·도서관·구청·평생학습관 강좌와 전국 축제를 모아 보여 줘요. 신청은 원래 기관 사이트에서 해요.</p>
+<a class="home" href="/">culturepick.co.kr</a>
+</main>
+<script>(function(){
+var q=new URLSearchParams(location.search),g=function(n){return (q.get(n)||"").slice(0,200).trim()};
+var K={"강좌":"강좌","축제":"축제","공연":"공연·전시"},k=g("k"),t=g("t");
+function set(id,v,row){var e=document.getElementById(id);if(v){e.textContent=v}else if(row){document.getElementById(row).style.display="none"}else{e.style.display="none"}}
+if(!t){document.getElementById("c").innerHTML='<p class="empty">보낸 강좌 정보가 없어요. 아래에서 컬처픽을 둘러보세요.</p>';}
+else{
+set("k",K[k]||"");set("t",t);set("w",g("w"),"rw");set("p",g("p"),"rp");set("f",g("f"),"rf");
+var u=q.get("u")||"",a=document.getElementById("u");
+if(/^https?:\/\//i.test(u)&&u.length<1500){a.href=u}else{a.style.display="none"}
+document.title=t+" — 컬처픽";}
+// 앱 받기: 안드로이드 = 플레이(referrer = 공유) · 아이폰 = 앱스토어 · 그 밖 = /app/
+var ua=navigator.userAgent||"",tp=navigator.maxTouchPoints>1,b=document.getElementById("a");
+if(/Android/i.test(ua)||(tp&&/Linux|X11/.test(ua)&&!/CrOS/.test(ua)))b.href="https://play.google.com/store/apps/details?id=kr.culturepick.app&hl=ko&referrer=utm_source%3Dshare%26utm_medium%3Dgo_page%26utm_campaign%3D"+encodeURIComponent(k||"etc");
+else if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&tp))b.href="https://apps.apple.com/kr/app/id6827465089";
+})();</script>
+</body></html>
