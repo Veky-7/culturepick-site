@@ -74,12 +74,12 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:10px}
     <h1>Local <em>classes and festivals</em><br>on one map</h1>
     <p class="lead">Every day we gather classes published by community centers, lifelong learning centers, sports centers, libraries and department store culture centers, plus exhibitions and festivals across Korea, and show them on a map. Save the classes you like and get an alert when sign-up opens.</p>
     <ul class="facts">
-      <li><b>50,000+</b> classes</li>
-      <li><b>4,899</b> places</li>
-      <li><b>171</b> festivals</li>
+      <li><b id="nCourses">80,401</b> classes</li>
+      <li><b id="nPlaces">5,240</b> places</li>
+      <li><b id="nFests">167</b> festivals</li>
       <li>Updated every morning</li>
     </ul>
-    <p class="status">Numbers as of October 2026. The app is available on Google Play and the App Store in Korea. The app can be used in English; class names stay in Korean as published.</p>
+    <p class="status">Numbers update every morning. The app is available on Google Play and the App Store in Korea. The app can be used in English; class names stay in Korean as published.</p>
   </div>
   <div class="phone"><img src="/img/지도.jpg" alt="CulturePick map with nearby classes" width="540" height="960"></div>
 </div>
@@ -168,5 +168,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:10px}
   <div class="links"><a href="/en/privacy.html">Privacy policy</a><a href="/delete.html">Account deletion</a><a href="/sources.html">Sources</a><a href="/">한국어</a></div>
   © 2026 CulturePick · Class information from each organization, festival information from Korea Tourism Organization (TourAPI).
 </div></footer>
+<script src="/data.js"></script>
+<script>try{var f=function(n){return Number(n).toLocaleString("en-US")};document.getElementById("nCourses").textContent=f(CP.courses);document.getElementById("nPlaces").textContent=f(CP.centers);document.getElementById("nFests").textContent=f(CP.fests)}catch(e){}</script>
 </body>
 </html>
